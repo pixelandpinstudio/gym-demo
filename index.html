@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronCore Fitness — Membership & Timings | Demo by Pixel & Pin</title>
+  <meta name="description" content="Live 1-page gym membership plans, timings & WhatsApp trial booking demo by Pixel & Pin Studio." />
+  <meta property="og:title" content="IronCore Fitness — Membership Plans & Timings" />
+  <meta property="og:description" content="View monthly/quarterly gym plans, split timings & book a free trial in 1 tap. Live demo by Pixel & Pin Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', sans-serif; background: #E2E8F0; color: #0F172A; line-height: 1.45; overflow-x: hidden; }
+    .app-shell { max-width: 440px; min-height: 100vh; margin: 0 auto; background: #F8FAFC; box-shadow: 0 10px 35px rgba(15,23,42,0.12); position: relative; padding-bottom: 96px; }
+    .demo-banner { background: #0F172A; color: #CBD5E1; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 10px 12px; }
+    .demo-banner a { color: #38BDF8; text-decoration: none; }
+    .content { padding: 14px 16px 0; }
+    .hero-card { background: #0F172A; color: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.15); }
+    .pill-tag { display: inline-block; background: rgba(56,189,248,0.18); color: #38BDF8; font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .shop-name { font-family: 'Poppins', sans-serif; font-size: 23px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+    .shop-loc { font-size: 13px; color: #94A3B8; margin-bottom: 12px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .badge-rating { background: rgba(250,204,21,0.16); color: #FDE047; }
+    .badge-open { background: rgba(34,197,94,0.18); color: #86EFAC; }
+    .hero-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+    .btn { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; min-height: 44px; border-radius: 12px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn-wa { background: #16A34A; color: #FFFFFF; }
+    .btn-dir { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
+    .tabs-wrap { position: sticky; top: 0; z-index: 20; background: #F8FAFC; padding: 14px 0 10px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; padding: 8px 15px; min-height: 38px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .tab-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 10px; }
+    .section-title { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 700; }
+    .section-count { font-size: 12px; color: #64748B; font-weight: 500; }
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .item-info { flex: 1; }
+    .item-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 3px; }
+    .item-name { font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+    .pop-badge { font-family: 'Poppins', sans-serif; font-size: 9px; font-weight: 700; background: #EFF6FF; color: #2563EB; padding: 2px 7px; border-radius: 999px; }
+    .item-desc { font-size: 12px; color: #64748B; }
+    .item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .price { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; }
+    .sub-price { font-size: 11px; color: #16A34A; font-weight: 600; margin-top: -3px; }
+    .book-mini { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; background: #EFF6FF; color: #2563EB; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .dark-card { margin-top: 20px; background: #0F172A; border: 1.5px solid #2563EB; border-radius: 20px; padding: 18px; color: #FFFFFF; }
+    .dark-pill { display: inline-block; background: #38BDF8; color: #0F172A; font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .dark-title { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .dark-item { background: #1E293B; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .dark-item:last-child { margin-bottom: 0; }
+    .dark-name { font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 600; }
+    .dark-desc { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+    .book-dark { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; background: #2563EB; color: #FFFFFF; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .info-card { margin-top: 20px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px; }
+    .info-title { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: #475569; }
+    .hours-row strong { color: #0F172A; font-weight: 600; }
+    .hours-row .green { color: #16A34A; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid #E2E8F0; margin: 12px 0; }
+    .address-line { font-size: 13px; color: #475569; }
+    .review-card { margin-top: 12px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-title { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; }
+    .review-sub { font-size: 12px; color: #334155; }
+    .btn-rate { font-family: 'Poppins', sans-serif; font-size: 12.5px; font-weight: 600; background: #16A34A; color: #FFFFFF; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+    .footer { text-align: center; padding: 22px 16px 8px; color: #64748B; font-size: 12px; }
+    .footer strong { color: #334155; }
+    .sticky-cta { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: #0F172A; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 40; }
+    .sticky-title { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; color: #FFFFFF; }
+    .sticky-sub { font-size: 11px; color: #94A3B8; }
+    .sticky-btn { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; background: #2563EB; color: #FFFFFF; text-decoration: none; padding: 10px 14px; border-radius: 10px; white-space: nowrap; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #FFFFFF; width: 100%; max-width: 390px; border-radius: 20px; padding: 20px; }
+    .modal-title { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .wa-bubble { background: #DCFCE7; border: 1px solid #86EFAC; color: #14532D; font-size: 13px; padding: 12px 14px; border-radius: 14px; margin-bottom: 12px; }
+    .modal-note { font-size: 12.5px; color: #475569; margin-bottom: 16px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-primary { background: #2563EB; color: #FFFFFF; }
+    .btn-close { background: #F1F5F9; color: #334155; }
+    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #1E293B; color: #FFFFFF; font-size: 12.5px; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; width: max-content; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="demo-banner">LIVE GYM DEMO BY PIXEL & PIN • <a href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">@pixelandpin.in</a></div>
+    <div class="content">
+      <section class="hero-card">
+        <span class="pill-tag">UNISEX GYM & STRENGTH STUDIO</span>
+        <h1 class="shop-name">IronCore Fitness Club</h1>
+        <p class="shop-loc">📍 Sonai Road, Silchar • Sample Gym Listing</p>
+        <div class="badges">
+          <span class="badge badge-rating">★ 4.8 (116 Reviews)</span>
+          <span class="badge badge-open">● 6–11 AM & 4:30–10 PM</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-wa" onclick="openJoin('a Free Trial Visit', '')">Book Free Trial</button>
+          <button class="btn btn-dir" onclick="showToast('Links directly to your verified Google Maps pin')">Directions</button>
+        </div>
+      </section>
+
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterMenu('all', this)">All</button>
+          <button class="tab-btn" onclick="filterMenu('plans', this)">Membership</button>
+          <button class="tab-btn" onclick="filterMenu('pt', this)">Personal Training</button>
+          <button class="tab-btn" onclick="filterMenu('combos', this)">Student & Duo</button>
+        </div>
+      </div>
+
+      <section id="items-section">
+        <div class="section-head">
+          <h2 class="section-title">Membership & Plans</h2>
+          <span class="section-count" id="item-count">6 Plans</span>
+        </div>
+        <div class="item-list">
+          <div class="item-card" data-cat="plans">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">Monthly Plan (Strength + Cardio)</span></div>
+              <p class="item-desc">Full floor access + general trainer guidance</p>
+            </div>
+            <div class="item-right"><span class="price">₹1,200</span><button class="book-mini" onclick="openJoin('Monthly Plan', '₹1,200')">Join →</button></div>
+          </div>
+          <div class="item-card" data-cat="plans">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">Quarterly Plan (3 Months)</span><span class="pop-badge">POPULAR</span></div>
+              <p class="item-desc">Strength + Cardio + 1 body assessment check</p>
+            </div>
+            <div class="item-right"><span class="price">₹3,000</span><span class="sub-price">₹1,000/mo</span><button class="book-mini" onclick="openJoin('Quarterly Plan (3 Months)', '₹3,000')">Join →</button></div>
+          </div>
+          <div class="item-card" data-cat="plans">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">Half-Yearly Plan (6 Months)</span></div>
+              <p class="item-desc">Full access + basic workout split chart</p>
+            </div>
+            <div class="item-right"><span class="price">₹5,400</span><span class="sub-price">₹900/mo</span><button class="book-mini" onclick="openJoin('Half-Yearly Plan (6 Months)', '₹5,400')">Join →</button></div>
+          </div>
+          <div class="item-card" data-cat="plans">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">Annual Plan (12 Months)</span><span class="pop-badge">BEST VALUE</span></div>
+              <p class="item-desc">Lowest monthly rate + 15-day membership freeze</p>
+            </div>
+            <div class="item-right"><span class="price">₹9,999</span><span class="sub-price">₹833/mo</span><button class="book-mini" onclick="openJoin('Annual Plan (12 Months)', '₹9,999')">Join →</button></div>
+          </div>
+          <div class="item-card" data-cat="pt">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">1-on-1 Personal Training</span></div>
+              <p class="item-desc">Dedicated coach, form tracking & weekly check-ins</p>
+            </div>
+            <div class="item-right"><span class="price">₹3,500</span><span class="sub-price">per month</span><button class="book-mini" onclick="openJoin('1-on-1 Personal Training', '₹3,500/mo')">Enquire →</button></div>
+          </div>
+          <div class="item-card" data-cat="pt">
+            <div class="item-info">
+              <div class="item-top"><span class="item-name">90-Day Fat Loss / Muscle Plan</span></div>
+              <p class="item-desc">Custom Indian home-diet + progressive program</p>
+            </div>
+            <div class="item-right"><span class="price">₹7,999</span><button class="book-mini" onclick="openJoin('90-Day Transformation Plan', '₹7,999')">Enquire →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark-card" id="special-section">
+        <span class="dark-pill">SPECIAL OFFERS</span>
+        <h2 class="dark-title">Student & Duo Combos</h2>
+        <div class="dark-item">
+          <div><div class="dark-name">Student Quarterly Pass</div><div class="dark-desc">Valid with college/school ID • Full floor access</div></div>
+          <div class="item-right"><span class="price" style="color:#fff">₹2,499</span><button class="book-dark" onclick="openJoin('Student Quarterly Pass', '₹2,499')">Join →</button></div>
+        </div>
+        <div class="dark-item">
+          <div><div class="dark-name">Buddy / Couple Plan (2 Members)</div><div class="dark-desc">3 months together • Save ₹800 instantly</div></div>
+          <div class="item-right"><span class="price" style="color:#fff">₹5,200</span><button class="book-dark" onclick="openJoin('Buddy / Couple 3-Month Plan', '₹5,200')">Join →</button></div>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2 class="info-title">Exact Gym Timings & Landmark</h2>
+        <div class="hours-row"><span>Morning Slot (Mon–Sat)</span><strong>6:00 AM – 11:00 AM</strong></div>
+        <div class="hours-row"><span>Evening Slot (Mon–Sat)</span><strong>4:30 PM – 10:00 PM</strong></div>
+        <div class="hours-row"><span>Sunday</span><span class="green">Morning Only (7–11 AM)</span></div>
+        <hr class="divider" />
+        <p class="address-line">📍 2nd Floor, Above SBI Bank, Sonai Road, Silchar • Sample Listing</p>
+      </section>
+
+      <section class="review-card">
+        <div><div class="review-title">Training with us?</div><div class="review-sub">Tap to leave a quick 5-star Google Review.</div></div>
+        <button class="btn-rate" onclick="showToast('Opens your direct 1-tap 5-Star Google Review box')">Rate Us ★</button>
+      </section>
+
+      <footer class="footer"><p><strong>Built by Pixel & Pin Studio</strong> • 48-Hour Delivery • ₹0 Monthly Hosting</p></footer>
+    </div>
+
+    <div class="sticky-cta">
+      <div><div class="sticky-title">Want this for your gym?</div><div class="sticky-sub">Live in 48 hrs • ₹0 hosting</div></div>
+      <a class="sticky-btn" href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">DM @pixelandpin.in</a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="join-modal" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-title">WhatsApp Enquiry Preview</div>
+      <div class="wa-bubble" id="wa-preview-text"></div>
+      <p class="modal-note">On your real gym page, tapping <strong>Join</strong> opens your WhatsApp with the exact plan pre-filled so you stop repeating fees all day.</p>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">Get This For My Gym</a>
+        <button class="btn btn-close" onclick="closeModal()">Close Preview</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CLIENT_WHATSAPP = "";
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const itemsSec = document.getElementById('items-section');
+      const specSec = document.getElementById('special-section');
+      if (cat === 'combos') { itemsSec.classList.add('hidden'); specSec.classList.remove('hidden'); return; }
+      itemsSec.classList.remove('hidden');
+      specSec.classList.toggle('hidden', cat !== 'all');
+      let count = 0;
+      document.querySelectorAll('.item-card').forEach(c => {
+        const show = cat === 'all' || c.dataset.cat === cat;
+        c.classList.toggle('hidden', !show);
+        if (show) count++;
+      });
+      document.getElementById('item-count').textContent = count + (count === 1 ? ' Plan' : ' Plans');
+    }
+    function openJoin(plan, price) {
+      const msg = `Hi IronCore Fitness! I saw ${plan}${price ? ' (' + price + ')' : ''} on your page and would like to know joining details.`;
+      if (CLIENT_WHATSAPP) { window.open(`https://wa.me/${CLIENT_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank'); return; }
+      document.getElementById('wa-preview-text').textContent = `"${msg}"`;
+      document.getElementById('join-modal').classList.add('open');
+    }
+    function closeModal(e) { if (!e || e.target.id === 'join-modal') document.getElementById('join-modal').classList.remove('open'); }
+    let t;
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(t); t = setTimeout(() => el.classList.remove('show'), 2500); }
+  </script>
+</body>
+</html>
